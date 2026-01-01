@@ -1,0 +1,65 @@
+module.exports=(Sequelize,sequelize,DataTypes)=>
+{
+    return sequelize.define(
+        "bookingTable",
+        {
+            ...require('./core')(Sequelize,DataTypes),
+            userId:
+            {
+              type:Sequelize.UUID,
+              allowNull:true,
+              references:
+              {
+                model:"userTable",
+                key:"id"
+              },
+              onUpdate:"CASCADE",
+              onDelete:"CASCADE"
+            },
+             fullName:
+             {
+                type:DataTypes.STRING(225),
+                allowNull:true
+             },
+             mobileNumber:
+             {
+                type:DataTypes.STRING(225),
+                allowNull:true
+             },
+             likeToGet:
+             {
+                type:DataTypes.STRING(225),
+                allowNull:true
+             },
+             placement:
+             {
+                type:DataTypes.STRING(225),
+                allowNull:true
+             },
+             style:
+             {
+                type:DataTypes.STRING(225),
+                allowNull:true
+             },
+             dateforBooking:
+             {
+                type:DataTypes.STRING(225),
+                allowNull:true
+             },
+             timeforBooking:
+             {
+                type:DataTypes.STRING(225),
+                allowNull:true
+             },
+               tattooType:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0  //0 for small,1 for medium,2 for larger
+            },
+        },
+        {
+            tableName:"bookingTable"
+        }
+    )
+}

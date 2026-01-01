@@ -1,0 +1,99 @@
+module.exports=(Sequelize,sequelize,DataTypes)=>
+{
+    return sequelize.define(
+        "userTable",
+        {
+            ...require('./core')(Sequelize,DataTypes),
+            fullName:
+            {
+               type: DataTypes.STRING(225),
+               allowNull:true
+            },
+            profileImage:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            email:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            password:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            countryCode:
+            {
+              type:DataTypes.STRING(225),
+              allowNull:true
+            },
+            phoneNumber:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            socialKey:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0   //0 for google,1 for facebook and 2 for MAC
+            },
+            role:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0  //0 for user 1 for artist
+            },
+            otp:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0
+            },
+            otpVerified:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0
+            },
+            isProfileCompleted:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:0  //0 for not and 1 for completed
+            },
+            Bio:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+          
+            QRcode:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            deviceToken:
+            {
+                type:DataTypes.INTEGER,
+                allowNull:true,
+                defaultValue:null
+            },
+            credits:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            },
+            customerId:
+            {
+                type:DataTypes.STRING(225),
+                allowNull:true
+            }
+        },
+        {
+            tableName:"userTable"
+        }
+    )
+}
